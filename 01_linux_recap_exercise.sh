@@ -30,7 +30,9 @@ mkdir -p data/fastq
 
 ## download the metadata to the data directory and visualize it. The metadata
 ## can be found at https://raw.githubusercontent.com/pietermonsieurs/ext_ITM_FA5/refs/heads/master/metadata_schisto.txt
+cd ~/microbiome_training/data/
 wget https://raw.githubusercontent.com/pietermonsieurs/ext_ITM_FA5/refs/heads/master/metadata_schisto.txt
+wget https://github.com/pietermonsieurs/ext_ITM_FA5/raw/refs/heads/master/manifest.txt
 
 ## inspect the text file with less and cat
 less metadata_schisto.txt
