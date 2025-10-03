@@ -164,11 +164,6 @@ qiime diversity alpha-group-significance \
   --m-metadata-file ../../data/metadata_schisto.txt \
   --o-visualization core-metrics-results/shannon-group-significance.qzv
 
-## or in raincloud plot
-qiime stats plot-rainclouds \
-    --i-data core-metrics-results/shannon_vector.qza \
-    --o-visualization core-metrics-results/raincloud-plot-shannnon.qzv
-
 ## view beta diversity
 qiime tools view core-metrics-results/weighted_unifrac_emperor.qzv
 
@@ -204,5 +199,11 @@ mv export/diversity-metrics/alpha-diversity.tsv export/diversity-metrics/alpha_f
 
 ## same approach but now for all the alpha diversity metrices
 ## combined into one for loop
-
+for index in faith_pd shannon evenness observed_features; do 
+    echo ${index}
+    qiime tools export \
+    --input-path core-metrics-results/${index}_vector.qza \
+    --output-path export/diversity-metrics/
+    mv export/diversity-metrics/alpha-diversity.tsv export/diversity-metrics/${index}.tsv
+done
 
